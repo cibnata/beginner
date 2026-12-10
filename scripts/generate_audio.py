@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "audio"
 MANIFEST = OUT / "manifest.json"
 VOICE = "af_heart"
+VOICES = (VOICE, "af_bella", "am_michael")
+SAMPLE = "Good morning! How are you today? Let's learn some English together. Take your time, and enjoy the lesson."
 TOKEN = re.compile(r"[A-Za-z]+(?:['’–-][A-Za-z]+)*")
 
 def read_js(html, name, multiline=False):
@@ -76,7 +78,12 @@ def build_queue():
             for token in TOKEN.findall(sentence):
                 add(token)
 
-    for row in sorted(news_by_id.values(), key=lambda x: x["date"], reverse=True):
+    add(SAMPLE)
+    rows = sorted(news_by_id.values(), key=lambda x: x["date"], reverse=True)
+    for row in rows[:3]:
+        add_lesson([p[0] for p in row["pairs"]], row["words"], row["phrases"])
+    priority = list(queue)
+    for row in rows[3:]:
         add_lesson([p[0] for p in row["pairs"]], row["words"], row["phrases"])
     for i, row in enumerate(raw):
         sentences = [s.strip() for s in re.findall(r'[^.!?]+[.!?]+[”"]?|[^.!?]+$', row[3]) if s.strip()]
@@ -86,7 +93,7 @@ def build_queue():
     for p in phrases:
         add(p[0])
     add("Good morning! How are you today? Let's learn some English together. Take your time, and enjoy the lesson.")
-    return list(queue)
+    return list(queue), priority
 
 def read_manifest():
     if not MANIFEST.exists():
@@ -96,8 +103,8 @@ def read_manifest():
         raise ValueError("Unexpected audio manifest")
     return data
 
-def filename(text):
-    return hashlib.sha256((VOICE + "|" + text).encode()).hexdigest()[:32] + ".mp3"
+def filename(text, voice):
+    return hashlib.sha256((voice + "|" + text).encode()).hexdigest()[:32] + ".mp3"
 
 def write_manifest(data):
     OUT.mkdir(exist_ok=True)
@@ -105,11 +112,11 @@ def write_manifest(data):
     temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(MANIFEST)
 
-def synthesize(pipeline, text, target):
+def synthesize(pipeline, text, target, voice):
     import numpy as np
     import soundfile as sf
     segments = []
-    for result in pipeline(text, voice=VOICE, speed=1.0):
+    for result in pipeline(text, voice=voice, speed=1.0):
         audio = result.audio if hasattr(result, "audio") else result[2]
         if audio is not None:
             if hasattr(audio, "detach"):
@@ -136,10 +143,14 @@ def main():
     parser.add_argument("--limit", type=int, default=300)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    queue = build_queue()
+    queue, priority = build_queue()
     manifest = read_manifest()
-    files = manifest["files"]
-    pending = [text for text in queue if text not in files or not (OUT / files[text]).is_file()]
+    voices = manifest.setdefault("voices", {})
+    voices[VOICE] = manifest["files"]
+    for voice in VOICES:
+        voices.setdefault(voice, {})
+    jobs = dict.fromkeys([(text, voice) for text in priority for voice in VOICES] + [(text, VOICE) for text in queue])
+    pending = [(text, voice) for text, voice in jobs if text not in voices[voice] or not (OUT / voices[voice][text]).is_file()]
     print(f"Total {len(queue)} unique clips, {len(pending)} pending.", flush=True)
     if args.dry_run:
         print("First pending:", pending[:4])
@@ -156,12 +167,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     done = 0
     failed = []
-    for text in pending[:args.limit]:
-        target = OUT / filename(text)
+    for text, voice in pending[:args.limit]:
+        target = OUT / filename(text, voice)
         try:
             if not target.is_file():
-                synthesize(pipeline, text, target)
-            files[text] = target.name
+                synthesize(pipeline, text, target, voice)
+            voices[voice][text] = target.name
             done += 1
             print(f"[{done}/{min(len(pending), args.limit)}] {text[:90]}", flush=True)
             if done % 10 == 0:
