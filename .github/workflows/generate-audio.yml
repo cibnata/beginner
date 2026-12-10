@@ -1,0 +1,66 @@
+name: Generate natural English MP3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news-lessons.json'
+      - 'index.html'
+      - 'scripts/generate_audio.py'
+      - '.github/workflows/generate-audio.yml'
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: english-mp3-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Find missing audio clips
+        id: pending
+        run: python scripts/generate_audio.py --dry-run
+      - name: Install speech dependencies
+        if: steps.pending.outputs.pending != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' soundfile
+      - name: Cache Kokoro model
+        if: steps.pending.outputs.pending != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: kokoro-82m-af-heart-v1
+      - name: Generate up to 300 missing MP3 clips
+        if: steps.pending.outputs.pending != '0'
+        run: python scripts/generate_audio.py --limit 300
+      - name: Publish generated audio
+        if: ${{ always() && steps.pending.outputs.pending != '0' }}
+        run: |
+          if [ -f audio/manifest.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add audio/
+            if ! git diff --cached --quiet; then
+              git commit -m "Generate natural English lesson MP3 audio"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
