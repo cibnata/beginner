@@ -1,0 +1,200 @@
+[
+  {
+    "id": "2026-12-11-gemini-work",
+    "date": "2026-12-11",
+    "category": "business",
+    "title": "A New AI Helper at Work",
+    "zh": "工作中的新 AI 助手",
+    "topic": "AI & Office Work",
+    "source": {
+      "name": "Google 官方部落格",
+      "date": "2026-12-10",
+      "url": "https://blog.google/intl/zh-tw/products/cloud/scaling-the-gemini-agent-for-every-business/"
+    },
+    "pairs": [
+      [
+        "Google is bringing its Gemini AI agent to more businesses around the world.",
+        "Google 正將 Gemini AI 代理帶給全球更多企業。"
+      ],
+      [
+        "The tool can help people with different office tasks.",
+        "這項工具可以協助人們處理不同的辦公室工作。"
+      ],
+      [
+        "For example, a worker can ask it to prepare an email.",
+        "例如，員工可以請它準備一封電子郵件。"
+      ],
+      [
+        "It can also help find information in company files.",
+        "它也能協助從公司檔案中尋找資訊。"
+      ],
+      [
+        "Imagine that you have a meeting tomorrow.",
+        "想像你明天有一場會議。"
+      ],
+      [
+        "You need to read several documents before the meeting.",
+        "你需要在會議前閱讀幾份文件。"
+      ],
+      [
+        "You can ask an AI helper to make a short summary.",
+        "你可以請 AI 助手整理一份簡短摘要。"
+      ],
+      [
+        "Then you can read the summary and check the original files.",
+        "接著你可以閱讀摘要並檢查原始檔案。"
+      ],
+      [
+        "AI can save time, but people still need to check its work.",
+        "AI 能節省時間，但人們仍需要檢查它的成果。"
+      ],
+      [
+        "This is one way technology can make everyday office work easier.",
+        "這是科技讓日常辦公工作變得更容易的一種方式。"
+      ]
+    ],
+    "words": [
+      [
+        "agent",
+        "代理、助手"
+      ],
+      [
+        "task",
+        "工作事項"
+      ],
+      [
+        "prepare",
+        "準備"
+      ],
+      [
+        "document",
+        "文件"
+      ],
+      [
+        "summary",
+        "摘要"
+      ],
+      [
+        "check",
+        "檢查"
+      ]
+    ],
+    "phrases": [
+      [
+        "ask for help",
+        "請求協助"
+      ],
+      [
+        "prepare an email",
+        "準備電子郵件"
+      ],
+      [
+        "find information",
+        "尋找資訊"
+      ],
+      [
+        "save time",
+        "節省時間"
+      ]
+    ]
+  },
+  {
+    "id": "2026-12-10-amex-travel",
+    "date": "2026-12-10",
+    "category": "travel",
+    "title": "Finding a Hotel with AI",
+    "zh": "用 AI 尋找飯店",
+    "topic": "AI & Travel",
+    "source": {
+      "name": "American Express 官方新聞室",
+      "date": "2026-12-09",
+      "url": "https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-app-ai-discovery-tools-travel-dining-resy/"
+    },
+    "pairs": [
+      [
+        "American Express has introduced new AI tools for travel and dining.",
+        "美國運通推出了新的 AI 旅遊與餐飲工具。"
+      ],
+      [
+        "Some card members can use these tools to find hotels or restaurants.",
+        "部分持卡人可以用這些工具找飯店或餐廳。"
+      ],
+      [
+        "Imagine that you are planning a weekend trip.",
+        "想像你正在規劃週末旅行。"
+      ],
+      [
+        "You want a quiet hotel near the city center.",
+        "你想找一間靠近市中心的安靜飯店。"
+      ],
+      [
+        "You also want to eat at a nice local restaurant.",
+        "你也想在當地一家不錯的餐廳用餐。"
+      ],
+      [
+        "You can describe your ideas in simple words.",
+        "你可以用簡單文字描述你的想法。"
+      ],
+      [
+        "An AI tool can suggest places based on your interests.",
+        "AI 工具可以依照你的興趣推薦地點。"
+      ],
+      [
+        "You still need to check the location and the price.",
+        "你仍需確認地點和價格。"
+      ],
+      [
+        "You can compare the options before making a choice.",
+        "你可以在做選擇前比較各個選項。"
+      ],
+      [
+        "Technology may help you spend less time planning and more time enjoying your trip.",
+        "科技可能幫助你減少規劃時間，增加享受旅行的時間。"
+      ]
+    ],
+    "words": [
+      [
+        "introduce",
+        "推出、介紹"
+      ],
+      [
+        "hotel",
+        "飯店"
+      ],
+      [
+        "describe",
+        "描述"
+      ],
+      [
+        "suggest",
+        "建議"
+      ],
+      [
+        "location",
+        "地點"
+      ],
+      [
+        "compare",
+        "比較"
+      ]
+    ],
+    "phrases": [
+      [
+        "plan a trip",
+        "規劃旅行"
+      ],
+      [
+        "city center",
+        "市中心"
+      ],
+      [
+        "based on",
+        "根據"
+      ],
+      [
+        "make a choice",
+        "做選擇"
+      ]
+    ]
+  }
+]
